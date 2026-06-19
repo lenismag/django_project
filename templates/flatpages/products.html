@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список услуг</title>
+    <!-- Подключаем Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Общие сбросы и шрифт */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            padding: 20px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            max-width: 900px;
+            width: 100%;
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-item {
+            flex: 1 1 200px;
+            min-width: 160px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 28px 20px 22px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Декоративный уголок */
+        .service-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .service-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15), 0 6px 18px rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .service-item:hover::before {
+            top: -30%;
+            right: -30%;
+        }
+
+        /* Иконка */
+        .service-icon {
+            font-size: 3.2rem;
+            margin-bottom: 14px;
+            display: inline-block;
+            color: #4a6fa5;
+            transition: transform 0.3s ease, color 0.3s ease;
+            line-height: 1;
+        }
+
+        .service-item:hover .service-icon {
+            transform: scale(1.1) rotate(3deg);
+            color: #2b4b7a;
+        }
+
+        /* Название услуги */
+        .service-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e2b3c;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        /* Декоративный номер или метка (опционально) */
+        .service-marker {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7a8b9e;
+            background: rgba(74, 111, 165, 0.10);
+            padding: 4px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(74, 111, 165, 0.15);
+        }
+
+        /* Индивидуальные цвета для каждой карточки (можно задать через data-атрибут или nth-child) */
+        .service-item:nth-child(1) .service-icon { color: #e67e22; }
+        .service-item:nth-child(2) .service-icon { color: #27ae60; }
+        .service-item:nth-child(3) .service-icon { color: #2980b9; }
+        .service-item:nth-child(4) .service-icon { color: #8e44ad; }
+        .service-item:nth-child(5) .service-icon { color: #d35400; }
+
+        .service-item:nth-child(1) .service-marker { background: rgba(230, 126, 34, 0.12); color: #c06a1e; border-color: rgba(230, 126, 34, 0.2); }
+        .service-item:nth-child(2) .service-marker { background: rgba(39, 174, 96, 0.12); color: #1e8449; border-color: rgba(39, 174, 96, 0.2); }
+        .service-item:nth-child(3) .service-marker { background: rgba(41, 128, 185, 0.12); color: #1a5276; border-color: rgba(41, 128, 185, 0.2); }
+        .service-item:nth-child(4) .service-marker { background: rgba(142, 68, 173, 0.12); color: #6c3483; border-color: rgba(142, 68, 173, 0.2); }
+        .service-item:nth-child(5) .service-marker { background: rgba(211, 84, 0, 0.12); color: #a04000; border-color: rgba(211, 84, 0, 0.2); }
+
+        /* Адаптивность для маленьких экранов */
+        @media (max-width: 600px) {
+            .service-item {
+                flex: 1 1 140px;
+                padding: 20px 14px 18px;
+            }
+            .service-icon {
+                font-size: 2.5rem;
+            }
+            .service-name {
+                font-size: 1rem;
+            }
+        }
+
+        /* Анимация появления (приятный бонус) */
+        .service-item {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .service-item:nth-child(1) { animation-delay: 0.05s; }
+        .service-item:nth-child(2) { animation-delay: 0.12s; }
+        .service-item:nth-child(3) { animation-delay: 0.19s; }
+        .service-item:nth-child(4) { animation-delay: 0.26s; }
+        .service-item:nth-child(5) { animation-delay: 0.33s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="services-list">
+        <li class="service-item">
+            <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+            <div class="service-name">Массаж</div>
+            <div class="service-marker">#1</div>
+        </li>
+        <li class="service-item">
+            <div class="service-icon"><i class="fas fa-syringe"></i></div>
+            <div class="service-name">Капельницы</div>
+            <div class="service-marker">#2</div>
+        </li>
+        <li class="service-item">
+            <div class="service-icon"><i class="fas fa-server"></i></div>
+            <div class="service-name">Ребут сервера</div>
+            <div class="service-marker">#3</div>
+        </li>
+        <li class="service-item">
+            <div class="service-icon"><i class="fas fa-trash-alt"></i></div>
+            <div class="service-name">Вывоз мусора</div>
+            <div class="service-marker">#4</div>
+        </li>
+        <li class="service-item">
+            <div class="service-icon"><i class="fas fa-bath"></i></div>
+            <div class="service-name">Благоустройство кальянной в ванной комнате</div>
+            <div class="service-marker">#5</div>
+        </li>
+    </ul>
+
+</body>
+</html>
